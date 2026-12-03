@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Snow Desktop Tray
+Comment=Let it snow on the Linux desktop
+Exec=/usr/bin/python3 /home/alex/snow-desktop/snow-tray.py
+TryExec=/usr/bin/python3
+Icon=weather-snow
+Terminal=false
+Categories=Utility;
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=2

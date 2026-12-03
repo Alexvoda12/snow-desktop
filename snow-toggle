@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Start or stop the snowfall.  Pass any snow.py options when starting:
+#   ./snow-toggle --layer bottom --wind 0.4
+set -u
+
+DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+PATTERN='python3 .*snow\.py'
+
+if pgrep -f "$PATTERN" >/dev/null 2>&1; then
+    pkill -f "$PATTERN" 2>/dev/null || true
+    notify-send -a "Snow" -i weather-snow "Snow stopped" "❄  The snowfall has melted." 2>/dev/null || true
+else
+    cd "$DIR" || exit 1
+    nohup python3 "$DIR/snow.py" "$@" >>"$DIR/snow.log" 2>&1 &
+    disown
+    sleep 0.4
+    if pgrep -f "$PATTERN" >/dev/null 2>&1; then
+        notify-send -a "Snow" -i weather-snow "Snow started" "❄  Let it snow." 2>/dev/null || true
+    else
+        notify-send -a "Snow" -i weather-snow "Snow failed to start" "See $DIR/snow.log" 2>/dev/null || true
+        exit 1
+    fi
+fi

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Snow
+Comment=Let it snow on the Linux desktop
+Exec=/home/alex/snow-desktop/snow-toggle
+Icon=weather-snow
+Terminal=false
+Categories=Utility;
