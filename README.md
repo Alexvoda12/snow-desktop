@@ -66,7 +66,7 @@
 
 ## Видео
 
-[▶ Смотреть демонстрацию (MP4, ~20 сек, 2560×1440)](media/snow-desktop-demo.mp4)
+[▶ Смотреть демонстрацию (MP4, ~20 сек, 2560×1440)](https://github.com/Alexvoda12/snow-desktop/raw/main/media/snow-desktop-demo.mp4)
 
 ## Трей
 
