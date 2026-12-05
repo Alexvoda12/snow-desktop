@@ -153,11 +153,22 @@ exec-once = python3 /home/alex/snow-desktop/snow.py --layer overlay
 bind = SUPER, F10, exec, /home/alex/snow-desktop/snow-toggle
 ```
 
-Пункт в меню приложений (rofi/wofi и т.п.):
+### Меню приложений
+
+Чтобы запускать снег как обычное приложение, установи ярлык и иконку:
 
 ```bash
+mkdir -p ~/.local/share/applications \
+         ~/.local/share/icons/hicolor/256x256/apps
 cp ~/snow-desktop/snow.desktop ~/.local/share/applications/
+cp ~/snow-desktop/icon.png \
+   ~/.local/share/icons/hicolor/256x256/apps/snow-desktop.png
+update-desktop-database ~/.local/share/applications 2>/dev/null || true
+gtk-update-icon-cache -f -t ~/.local/share/icons/hicolor 2>/dev/null || true
 ```
+
+В меню появится **«Снег»**. Запуск через неё включает снегопад (даже если
+он был выключен в трее) и перезапускает сервис, если он уже работает.
 
 ## Опции `snow.py`
 

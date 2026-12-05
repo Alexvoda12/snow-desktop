@@ -1,8 +1,15 @@
 [Desktop Entry]
 Type=Application
-Name=Snow
-Comment=Let it snow on the Linux desktop
-Exec=/home/alex/snow-desktop/snow-toggle
-Icon=weather-snow
+Name=Снег
+Name[en]=Snow Desktop
+GenericName=Снегопад
+GenericName[en]=Snowfall
+Comment=Снегопад на рабочем столе
+Comment[en]=Click-through snowfall on the Linux desktop
+Exec=/home/alex/snow-desktop/snow-app
+TryExec=/home/alex/snow-desktop/snow-app
+Icon=snow-desktop
 Terminal=false
+StartupNotify=false
 Categories=Utility;
+Keywords=snow;winter;overlay;снег;снегопад;зима;

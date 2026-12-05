@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Start (or restart) Snow Desktop from the application menu.
+set -u
+
+DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+SERVICE="snow-tray.service"
+STATE_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/snow-desktop/state.json"
+
+# Launching the app should always enable the snowfall, even if it was
+# previously disabled from the tray menu.
+python3 - "$STATE_FILE" <<'PY'
+import json
+import pathlib
+import sys
+
+path = pathlib.Path(sys.argv[1])
+try:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        data = {}
+except (OSError, ValueError):
+    data = {}
+data["enabled"] = True
+path.parent.mkdir(parents=True, exist_ok=True)
+path.write_text(
+    json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+    encoding="utf-8",
+)
+PY
+
+# Preferred path on systemd sessions (Hyprland, Sway, KDE, ...).
+if command -v systemctl >/dev/null 2>&1 && systemctl --user cat "$SERVICE" >/dev/null 2>&1; then
+    if systemctl --user restart "$SERVICE"; then
+        exit 0
+    fi
+fi
+
+# Fallback for sessions without the systemd user service.
+if pgrep -f 'python3 .*snow-tray\.py' >/dev/null 2>&1; then
+    pkill -f 'python3 .*snow-tray\.py' 2>/dev/null || true
+    sleep 0.5
+fi
+
+nohup python3 "$DIR/snow-tray.py" >>"$DIR/snow.log" 2>&1 &
+sleep 0.5
+
+if pgrep -f 'python3 .*snow-tray\.py' >/dev/null 2>&1; then
+    notify-send -a "Снег" -i "$DIR/icon.png" "Снег" "Снегопад запущен" 2>/dev/null || true
+else
+    notify-send -a "Снег" -i "$DIR/icon.png" "Снег" "Не удалось запустить. См. snow.log" 2>/dev/null || true
+    exit 1
+fi
