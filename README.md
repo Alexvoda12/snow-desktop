@@ -112,15 +112,11 @@ python3 snow-tray.py            # трей (сам поднимет снег)
 
 ## Автозапуск
 
-Сейчас включён systemd-сервис (Hyprland):
+systemd-сервис:
 
 ```bash
 systemctl --user status snow-tray.service
 ```
-
-Сервис лежит в `~/.config/systemd/user/snow-tray.service`, привязан к
-`graphical-session.target` и стартует при входе в сессию.
-
 Управление:
 
 ```bash
